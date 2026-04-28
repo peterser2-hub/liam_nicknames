@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liam's Nicknames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Fredoka+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d1a;
+      --card-bg: #16162a;
+      --accent1: #ff6b6b;
+      --accent2: #ffd93d;
+      --accent3: #6bcb77;
+      --accent4: #4d96ff;
+      --accent5: #ff9ff3;
+      --accent6: #ff9f43;
+      --text: #f0f0ff;
+      --muted: #888aaa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated starfield background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(2px 2px at 20% 85%, rgba(255,200,100,0.4) 0%, transparent 100%),
+        radial-gradient(2px 2px at 65% 50%, rgba(100,180,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 35%, rgba(255,255,255,0.5) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      animation: floatIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .crown {
+      font-size: 3.5rem;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent1) 40%, var(--accent5) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.35));
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem auto;
+      max-width: 300px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent4), transparent);
+    }
+
+    .divider span { color: var(--accent4); font-size: 1.2rem; }
+
+    /* Grid */
+    .nicknames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .nickname-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      animation: cardPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .nickname-card:nth-child(1)  { animation-delay: 0.05s; --clr: var(--accent1); }
+    .nickname-card:nth-child(2)  { animation-delay: 0.10s; --clr: var(--accent2); }
+    .nickname-card:nth-child(3)  { animation-delay: 0.15s; --clr: var(--accent3); }
+    .nickname-card:nth-child(4)  { animation-delay: 0.20s; --clr: var(--accent4); }
+    .nickname-card:nth-child(5)  { animation-delay: 0.25s; --clr: var(--accent5); }
+    .nickname-card:nth-child(6)  { animation-delay: 0.30s; --clr: var(--accent6); }
+    .nickname-card:nth-child(7)  { animation-delay: 0.35s; --clr: var(--accent1); }
+    .nickname-card:nth-child(8)  { animation-delay: 0.40s; --clr: var(--accent2); }
+    .nickname-card:nth-child(9)  { animation-delay: 0.45s; --clr: var(--accent3); }
+    .nickname-card:nth-child(10) { animation-delay: 0.50s; --clr: var(--accent4); }
+    .nickname-card:nth-child(11) { animation-delay: 0.55s; --clr: var(--accent5); }
+    .nickname-card:nth-child(12) { animation-delay: 0.60s; --clr: var(--accent6); }
+
+    .nickname-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--clr) 0%, transparent 65%);
+      opacity: 0.08;
+      transition: opacity 0.3s;
+    }
+
+    .nickname-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px var(--clr), 0 0 30px -5px var(--clr);
+    }
+
+    .nickname-card:hover::before { opacity: 0.18; }
+
+    .card-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.6rem;
+      line-height: 1;
+    }
+
+    .card-name {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.7rem;
+      color: var(--clr);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .card-real {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+
+    .card-real::before {
+      content: '→ ';
+      opacity: 0.5;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.7rem;
+      color: var(--clr);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Add your own section */
+    .add-section {
+      margin-top: 3rem;
+      background: var(--card-bg);
+      border: 1px dashed rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      animation: floatIn 0.8s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .add-section h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--accent4);
+      margin-bottom: 1rem;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .add-row input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 180px;
+    }
+
+    .add-row input:focus { border-color: var(--accent4); }
+    .add-row input::placeholder { color: var(--muted); }
+
+    .add-row button {
+      background: linear-gradient(135deg, var(--accent4), var(--accent5));
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 1.4rem;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .add-row button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(77, 150, 255, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      animation: floatIn 0.8s 0.9s both;
+    }
+
+    /* Keyframes */
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="crown">👑</span>
+      <h1>Liam's Nicknames</h1>
+      <p class="subtitle">Names He's Given to Others</p>
+      <div class="divider"><span>✦</span></div>
+    </header>
+
+    <div class="nicknames-grid" id="grid">
+
+      <div class="nickname-card">
+        <span class="card-emoji">😏</span>
+        <div class="card-name">Mr Peen</div>
+        <div class="card-real">Charlie Coffman</div>
+        <span class="tag">Certified</span>
+      </div>
+
+      <div class="nickname-card">
+        <span class="card-emoji">🔥</span>
+        <div class="card-name">Boise Burner</div>
+        <div class="card-real">Beck Maguire</div>
+        <span class="tag">Certified</span>
+      </div>
+
+      <div class="nickname-card">
+        <span class="card-emoji">🚽</span>
+        <div class="card-name">Bathroom Ben</div>
+        <div class="card-real">Ben Nielsen</div>
+        <span class="tag">Certified</span>
+      </div>
+
+      <div class="nickname-card">
+        <span class="card-emoji">🤝</span>
+        <div class="card-name">Jaythan</div>
+        <div class="card-real">Nathan Wilson</div>
+        <span class="tag">Certified</span>
+      </div>
+
+    </div>
+
+    <!-- Add a nickname -->
+    <div class="add-section">
+      <h2>🖊️ Add a Nickname</h2>
+      <div class="add-row">
+        <input type="text" id="nameInput" placeholder="Nickname..." maxlength="20">
+        <input type="text" id="realInput" placeholder="Real name..." maxlength="30">
+        <input type="text" id="emojiInput" placeholder="Emoji 🎉" maxlength="4">
+        <button onclick="addNickname()">Add It!</button>
+      </div>
+    </div>
+
+    <footer>Nicknames by Liam &nbsp;·&nbsp; Est. Today</footer>
+  </div>
+
+  <script>
+    const colors = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff9ff3','#ff9f43'];
+    let colorIdx = 4; // start after the 4 existing cards
+
+    function addNickname() {
+      const name  = document.getElementById('nameInput').value.trim();
+      const real  = document.getElementById('realInput').value.trim();
+      const emoji = document.getElementById('emojiInput').value.trim() || '✨';
+      if (!name) return;
+
+      const grid = document.getElementById('grid');
+      const card = document.createElement('div');
+      card.className = 'nickname-card';
+      const clr = colors[colorIdx % colors.length];
+      colorIdx++;
+
+      card.style.setProperty('--clr', clr);
+      card.style.animation = 'cardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both';
+      card.innerHTML = `
+        <span class="card-emoji">${emoji}</span>
+        <div class="card-name">${name}</div>
+        ${real ? `<div class="card-real">${real}</div>` : ''}
+        <span class="tag">Certified</span>
+      `;
+      grid.appendChild(card);
+
+      document.getElementById('nameInput').value = '';
+      document.getElementById('realInput').value = '';
+      document.getElementById('emojiInput').value = '';
+    }
+
+    document.getElementById('nameInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addNickname();
+    });
+  </script>
+</body>
+</html>
